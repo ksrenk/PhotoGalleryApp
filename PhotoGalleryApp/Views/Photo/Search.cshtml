@@ -1,0 +1,84 @@
+﻿@model List<PhotoGalleryApp.Models.Photo>
+
+@{
+    ViewData["Title"] = "Search Photos";
+}
+
+<h1>Search Photos</h1>
+
+<form asp-controller="Photo" asp-action="Search" method="get" class="mb-4">
+    <div class="row">
+        <div class="col-md-3 mb-2">
+            <label class="form-label">Hashtag</label>
+            <input type="text" name="hashtag" class="form-control" />
+        </div>
+
+        <div class="col-md-3 mb-2">
+            <label class="form-label">Author</label>
+            <input type="text" name="author" class="form-control" />
+        </div>
+
+        <div class="col-md-3 mb-2">
+            <label class="form-label">Uploaded from</label>
+            <input type="date" name="from" class="form-control" />
+        </div>
+
+        <div class="col-md-3 mb-2">
+            <label class="form-label">Uploaded to</label>
+            <input type="date" name="to" class="form-control" />
+        </div>
+
+        <div class="col-md-3 mb-2">
+            <label class="form-label">Min size bytes</label>
+            <input type="number" name="minSize" class="form-control" />
+        </div>
+
+        <div class="col-md-3 mb-2">
+            <label class="form-label">Max size bytes</label>
+            <input type="number" name="maxSize" class="form-control" />
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Search</button>
+</form>
+
+<h2>Results</h2>
+
+<div class="row">
+    @foreach (var photo in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <a asp-controller="Photo" asp-action="Details" asp-route-id="@photo.Id">
+                    <img src="@photo.ThumbnailPath" class="card-img-top" style="height: 250px; object-fit: cover;" />
+                </a>
+
+                <div class="card-body">
+                    <p>@photo.Description</p>
+
+                    <p>
+                        <strong>Author:</strong>
+                        @(photo.User?.DisplayName ?? photo.User?.UserName ?? "Unknown")
+                    </p>
+
+                    <p>
+                        <strong>Uploaded:</strong>
+                        @photo.UploadedAt.ToLocalTime()
+                    </p>
+
+                    <p>
+                        <strong>Size:</strong>
+                        @photo.SizeBytes bytes
+                    </p>
+
+                    <p>
+                        @foreach (var tag in photo.PhotoHashtags)
+                        {
+                            <span class="badge bg-primary">#@tag.Hashtag.Name</span>
+                        }
+                    </p>
+                </div>
+            </div>
+        </div>
+    }
+</div>

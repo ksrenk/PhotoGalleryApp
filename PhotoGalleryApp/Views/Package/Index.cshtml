@@ -1,0 +1,79 @@
+﻿@model PhotoGalleryApp.Models.ApplicationUser
+@using PhotoGalleryApp.Services.Packages
+
+@{
+    ViewData["Title"] = "My Package";
+
+    var packages = ViewBag.Packages as List<PhotoGalleryApp.Models.Package>;
+
+    var storagePercent = PackageUsageCalculator.CalculateStoragePercentage(
+        Model.UsedStorageBytes,
+        Model.CurrentPackage.MaxStorageBytes);
+
+    var remainingStorage = PackageUsageCalculator.CalculateRemainingStorage(
+        Model.UsedStorageBytes,
+        Model.CurrentPackage.MaxStorageBytes);
+}
+
+<h1>My Package</h1>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h3>@Model.CurrentPackage.Name</h3>
+
+        <p><strong>Price:</strong> €@Model.CurrentPackage.Price</p>
+        <p><strong>Daily upload limit:</strong> @Model.CurrentPackage.DailyUploadLimit photos</p>
+        <p><strong>Max photo size:</strong> @(Model.CurrentPackage.MaxPhotoSizeBytes / 1024 / 1024) MB</p>
+        <p><strong>Storage used:</strong> @Model.UsedStorageBytes bytes / @Model.CurrentPackage.MaxStorageBytes bytes</p>
+        <p>
+            Remaining storage: @remainingStorage bytes
+        </p>
+
+        <div class="progress">
+            <div class="progress-bar" role="progressbar" style="width: @storagePercent%">
+                @storagePercent.ToString("0.00")%
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.PendingPackage != null)
+{
+    <div class="alert alert-info">
+        Pending package change:
+        <strong>@Model.PendingPackage.Name</strong>,
+        active from <strong>@Model.PackageChangeEffectiveDate</strong>.
+    </div>
+}
+
+<h2>Change Package</h2>
+
+<form asp-controller="Package" asp-action="ChangePackage" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label class="form-label">Choose new package</label>
+        <select name="packageId" class="form-select">
+            @foreach (var package in packages!)
+            {
+                <option value="@package.Id">
+                    @package.Name - €@package.Price
+                </option>
+            }
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Request Package Change
+    </button>
+</form>

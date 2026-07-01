@@ -1,0 +1,29 @@
+﻿@model List<PhotoGalleryApp.Models.Photo>
+
+<h1>Latest uploaded photos</h1>
+
+<div class="row">
+    @foreach (var photo in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <a asp-controller="Photo" asp-action="Details" asp-route-id="@photo.Id">
+                    <img src="@photo.ThumbnailPath" class="card-img-top" />
+                </a>
+
+                <div class="card-body">
+                    <p>@photo.Description</p>
+                    <p><strong>Author:</strong> @photo.User.UserName</p>
+                    <p><strong>Uploaded:</strong> @photo.UploadedAt</p>
+
+                    <p>
+                        @foreach (var tag in photo.PhotoHashtags)
+                        {
+                            <span class="badge bg-primary">#@tag.Hashtag.Name</span>
+                        }
+                    </p>
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,62 @@
+﻿@model PhotoGalleryApp.Models.Photo
+
+@{
+    ViewData["Title"] = "Download With Filters";
+}
+
+<h1>Download With Filters</h1>
+
+<div class="mb-4">
+    <img src="@Model.ThumbnailPath" class="img-thumbnail" style="max-width: 300px;" />
+</div>
+
+<p>
+    <strong>Original file:</strong> @Model.OriginalFileName
+</p>
+
+<p>
+    <strong>Description:</strong> @Model.Description
+</p>
+
+<form asp-controller="Photo" asp-action="DownloadProcessed" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label class="form-label">Resize width</label>
+        <input type="number" name="resizeWidth" class="form-control" min="1" placeholder="Optional" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Resize height</label>
+        <input type="number" name="resizeHeight" class="form-control" min="1" placeholder="Optional" />
+    </div>
+
+    <div class="form-check mb-3">
+        <input type="checkbox" name="sepia" value="true" class="form-check-input" />
+        <label class="form-check-label">Apply sepia</label>
+    </div>
+
+    <div class="form-check mb-3">
+        <input type="checkbox" name="blur" value="true" class="form-check-input" />
+        <label class="form-check-label">Apply blur</label>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Output format</label>
+        <select name="outputFormat" class="form-select">
+            <option value="jpg">JPG</option>
+            <option value="png">PNG</option>
+            <option value="bmp">BMP</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Download Processed Photo
+    </button>
+
+    <a asp-controller="Photo" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">
+        Cancel
+    </a>
+</form>

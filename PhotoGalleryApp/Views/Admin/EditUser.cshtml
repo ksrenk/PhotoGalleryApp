@@ -1,0 +1,56 @@
+﻿@model PhotoGalleryApp.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Edit User";
+    var packages = ViewBag.Packages as List<PhotoGalleryApp.Models.Package>;
+}
+
+<h1>Edit User</h1>
+
+<form asp-controller="Admin" asp-action="EditUser" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input class="form-control" value="@Model.Email" disabled />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Display Name</label>
+        <input name="displayName" class="form-control" value="@Model.DisplayName" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Current Package</label>
+        <select name="currentPackageId" class="form-select">
+            @foreach (var package in packages!)
+            {
+                if (package.Id == Model.CurrentPackageId)
+                {
+                    <option value="@package.Id" selected>
+                        @package.Name - €@package.Price
+                    </option>
+                }
+                else
+                {
+                    <option value="@package.Id">
+                        @package.Name - €@package.Price
+                    </option>
+                }
+            }
+        </select>
+    </div>
+
+    <div class="form-check mb-3">
+        <input type="checkbox" name="makeAdmin" value="true" class="form-check-input" />
+        <label class="form-check-label">Admin role</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+
+    <a asp-controller="Admin" asp-action="Users" class="btn btn-secondary">
+        Cancel
+    </a>
+</form>

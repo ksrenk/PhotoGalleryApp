@@ -1,0 +1,70 @@
+﻿@model List<PhotoGalleryApp.Controllers.UserPhotoStatistic>
+
+@{
+    ViewData["Title"] = "Statistics";
+}
+
+<h1>Statistics</h1>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3>@ViewBag.TotalUsers</h3>
+                <p>Total Users</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3>@ViewBag.TotalPhotos</h3>
+                <p>Total Photos</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3>@ViewBag.TotalStorage</h3>
+                <p>Total Storage Bytes</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3>@ViewBag.TotalLogs</h3>
+                <p>Total Actions</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2>Photos per User</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Display Name</th>
+            <th>Photo Count</th>
+            <th>Storage Used</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var stat in Model)
+        {
+            <tr>
+                <td>@stat.UserName</td>
+                <td>@stat.DisplayName</td>
+                <td>@stat.PhotoCount</td>
+                <td>@stat.StorageUsed bytes</td>
+            </tr>
+        }
+    </tbody>
+</table>

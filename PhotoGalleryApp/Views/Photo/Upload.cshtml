@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Upload Photo";
+}
+
+<h1>Upload Photo</h1>
+
+<form asp-controller="Photo" asp-action="Upload" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label class="form-label">Photo</label>
+        <input type="file" name="file" class="form-control" accept=".jpg,.jpeg,.png,.bmp" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Hashtags</label>
+        <input type="text" name="hashtags" class="form-control" placeholder="nature, summer, travel" />
+        <small class="text-muted">Separate hashtags with commas.</small>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Resize width</label>
+        <input type="number" name="resizeWidth" class="form-control" min="1" placeholder="Optional" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Resize height</label>
+        <input type="number" name="resizeHeight" class="form-control" min="1" placeholder="Optional" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Output format</label>
+        <select name="outputFormat" class="form-select">
+            <option value="jpg">JPG</option>
+            <option value="png">PNG</option>
+            <option value="bmp">BMP</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Upload</button>
+</form>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger mt-3">
+        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <p>@error.ErrorMessage</p>
+        }
+    </div>
+}

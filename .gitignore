@@ -1,0 +1,31 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.rsuser
+
+# Test results
+TestResults/
+coverage/
+*.trx
+
+# Logs
+*.log
+
+# Local database files
+*.mdf
+*.ldf
+*.db
+*.sqlite
+*.sqlite3
+
+# User secrets / environment files
+secrets.json
+.env
+
+# Uploaded photos
+PhotoGalleryApp/wwwroot/uploads/

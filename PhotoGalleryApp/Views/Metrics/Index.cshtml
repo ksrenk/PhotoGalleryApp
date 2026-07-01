@@ -1,0 +1,61 @@
+﻿@model PhotoGalleryApp.Services.Metrics.MetricsSnapshot
+
+@{
+    ViewData["Title"] = "Application Metrics";
+}
+
+<h1>Application Metrics</h1>
+
+<h3>Custom Runtime Metrics</h3>
+
+<table class="table table-striped">
+    <tbody>
+        <tr>
+            <th>Total photo uploads</th>
+            <td>@Model.PhotoUploadsTotal</td>
+        </tr>
+        <tr>
+            <th>Total photo downloads</th>
+            <td>@Model.PhotoDownloadsTotal</td>
+        </tr>
+        <tr>
+            <th>Total photo searches</th>
+            <td>@Model.PhotoSearchesTotal</td>
+        </tr>
+        <tr>
+            <th>Failed login attempts</th>
+            <td>@Model.FailedLoginAttemptsTotal</td>
+        </tr>
+        <tr>
+            <th>Image processing count</th>
+            <td>@Model.ImageProcessingCount</td>
+        </tr>
+        <tr>
+            <th>Total image processing time</th>
+            <td>@Model.ImageProcessingTotalMilliseconds ms</td>
+        </tr>
+        <tr>
+            <th>Average image processing time</th>
+            <td>@Model.AverageImageProcessingMilliseconds.ToString("0.00") ms</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Database Metrics</h3>
+
+<table class="table table-striped">
+    <tbody>
+        <tr>
+            <th>Total users</th>
+            <td>@ViewBag.TotalUsers</td>
+        </tr>
+        <tr>
+            <th>Total photos</th>
+            <td>@ViewBag.TotalPhotos</td>
+        </tr>
+        <tr>
+            <th>Total action logs</th>
+            <td>@ViewBag.TotalActionLogs</td>
+        </tr>
+    </tbody>
+</table>

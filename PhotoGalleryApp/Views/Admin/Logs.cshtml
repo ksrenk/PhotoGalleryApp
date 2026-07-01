@@ -1,0 +1,34 @@
+﻿@model List<PhotoGalleryApp.Models.ActionLog>
+
+@{
+    ViewData["Title"] = "Action Logs";
+}
+
+<h1>Action Logs</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date/Time</th>
+            <th>User</th>
+            <th>Operation</th>
+            <th>Entity</th>
+            <th>Entity ID</th>
+            <th>IP Address</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var log in Model)
+        {
+            <tr>
+                <td>@log.CreatedAt.ToLocalTime()</td>
+                <td>@log.UserName</td>
+                <td>@log.Operation</td>
+                <td>@log.EntityName</td>
+                <td>@log.EntityId</td>
+                <td>@log.IpAddress</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,59 @@
+﻿@model List<PhotoGalleryApp.Models.Photo>
+
+@{
+    ViewData["Title"] = "Manage Photos";
+}
+
+<h1>Manage Photos</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Thumbnail</th>
+            <th>Description</th>
+            <th>Author</th>
+            <th>Uploaded</th>
+            <th>Size</th>
+            <th>Hashtags</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var photo in Model)
+        {
+            <tr>
+                <td>
+                    <img src="@photo.ThumbnailPath" style="width: 100px; height: 80px; object-fit: cover;" />
+                </td>
+                <td>@photo.Description</td>
+                <td>@(photo.User?.DisplayName ?? photo.User?.UserName ?? "Unknown")</td>
+                <td>@photo.UploadedAt.ToLocalTime()</td>
+                <td>@photo.SizeBytes bytes</td>
+                <td>
+                    @foreach (var tag in photo.PhotoHashtags)
+                    {
+                        <span class="badge bg-primary">#@tag.Hashtag.Name</span>
+                    }
+                </td>
+                <td>
+                    <a asp-controller="Photo" asp-action="Details" asp-route-id="@photo.Id" class="btn btn-sm btn-info">
+                        View
+                    </a>
+
+                    <a asp-controller="Photo" asp-action="Edit" asp-route-id="@photo.Id" class="btn btn-sm btn-warning">
+                        Edit
+                    </a>
+
+                    <form asp-controller="Photo" asp-action="Delete" asp-route-id="@photo.Id" method="post" style="display:inline;">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-danger"
+                                onclick="return confirm('Delete this photo?');">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

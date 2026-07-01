@@ -1,0 +1,45 @@
+﻿@model List<PhotoGalleryApp.Models.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Manage Users";
+}
+
+<h1>Manage Users</h1>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Display Name</th>
+            <th>Current Package</th>
+            <th>Used Storage</th>
+            <th>Pending Package</th>
+            <th>Package Active From</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@user.DisplayName</td>
+                <td>@user.CurrentPackage?.Name</td>
+                <td>@user.UsedStorageBytes bytes</td>
+                <td>@user.PendingPackage?.Name</td>
+                <td>@user.PackageChangeEffectiveDate</td>
+                <td>
+                    <a asp-controller="Admin" asp-action="EditUser" asp-route-id="@user.Id" class="btn btn-sm btn-warning">
+                        Edit
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

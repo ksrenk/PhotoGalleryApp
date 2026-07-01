@@ -1,0 +1,52 @@
+﻿@model List<PhotoGalleryApp.Models.Photo>
+
+@{
+    ViewData["Title"] = "Photos";
+}
+
+<h1>Photos</h1>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <a asp-controller="Photo" asp-action="Upload" class="btn btn-primary mb-3">
+        Upload Photo
+    </a>
+}
+
+<div class="row">
+    @foreach (var photo in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <a asp-controller="Photo" asp-action="Details" asp-route-id="@photo.Id">
+                    <img src="@photo.ThumbnailPath" class="card-img-top" style="height: 250px; object-fit: cover;" />
+                </a>
+
+                <div class="card-body">
+                    <p>@photo.Description</p>
+
+                    <p>
+                        <strong>Author:</strong>
+                        @(photo.User?.DisplayName ?? photo.User?.UserName ?? "Unknown")
+                    </p>
+
+                    <p>
+                        <strong>Uploaded:</strong>
+                        @photo.UploadedAt.ToLocalTime()
+                    </p>
+
+                    <p>
+                        @foreach (var tag in photo.PhotoHashtags)
+                        {
+                            <span class="badge bg-primary">#@tag.Hashtag.Name</span>
+                        }
+                    </p>
+
+                    <a asp-controller="Photo" asp-action="Details" asp-route-id="@photo.Id" class="btn btn-sm btn-outline-primary">
+                        View
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

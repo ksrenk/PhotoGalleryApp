@@ -1,0 +1,34 @@
+﻿@model PhotoGalleryApp.Models.Photo
+
+@{
+    ViewData["Title"] = "Edit Photo";
+}
+
+<h1>Edit Photo</h1>
+
+<div class="mb-3">
+    <img src="@Model.ThumbnailPath" class="img-thumbnail" style="max-width: 300px;" />
+</div>
+
+<form asp-controller="Photo" asp-action="Edit" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control">@Model.Description</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Hashtags</label>
+        <input type="text" name="hashtags" class="form-control" value="@ViewBag.Hashtags" />
+        <small class="text-muted">Separate hashtags with commas.</small>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+
+    <a asp-controller="Photo" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">
+        Cancel
+    </a>
+</form>

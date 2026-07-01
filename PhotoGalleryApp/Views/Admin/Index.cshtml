@@ -1,0 +1,83 @@
+﻿@model List<PhotoGalleryApp.Models.ActionLog>
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h1>Admin Dashboard</h1>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3>@ViewBag.UserCount</h3>
+                <p>Users</p>
+                <a asp-controller="Admin" asp-action="Users" class="btn btn-sm btn-primary">Manage Users</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3>@ViewBag.PhotoCount</h3>
+                <p>Photos</p>
+                <a asp-controller="Admin" asp-action="Photos" class="btn btn-sm btn-primary">Manage Photos</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3>@ViewBag.PackageCount</h3>
+                <p>Packages</p>
+                <a asp-controller="Admin" asp-action="Packages" class="btn btn-sm btn-primary">View Packages</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3>@ViewBag.LogCount</h3>
+                <p>Action Logs</p>
+                <a asp-controller="Admin" asp-action="Logs" class="btn btn-sm btn-primary">View Logs</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mb-4">
+    <a asp-controller="Admin" asp-action="Statistics" class="btn btn-success">
+        View Statistics
+    </a>
+</div>
+
+<h2>Latest Actions</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date/Time</th>
+            <th>User</th>
+            <th>Operation</th>
+            <th>Entity</th>
+            <th>Entity ID</th>
+            <th>IP Address</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var log in Model)
+        {
+            <tr>
+                <td>@log.CreatedAt.ToLocalTime()</td>
+                <td>@log.UserName</td>
+                <td>@log.Operation</td>
+                <td>@log.EntityName</td>
+                <td>@log.EntityId</td>
+                <td>@log.IpAddress</td>
+            </tr>
+        }
+    </tbody>
+</table>
