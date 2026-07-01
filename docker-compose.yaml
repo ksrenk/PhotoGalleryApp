@@ -1,0 +1,35 @@
+services:
+  photogalleryapp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Server=db;Database=PhotoGalleryDb;User Id=sa;Password=PhotoGallery123!;TrustServerCertificate=True;"
+      Authentication__Google__ClientId: "test-google-client-id"
+      Authentication__Google__ClientSecret: "test-google-client-secret"
+      Authentication__GitHub__ClientId: "test-github-client-id"
+      Authentication__GitHub__ClientSecret: "test-github-client-secret"
+      Storage__Provider: "Local"
+      Storage__LocalUploadFolder: "uploads"
+      Storage__LocalThumbnailFolder: "uploads/thumbnails"
+    depends_on:
+      - db
+    volumes:
+      - uploads:/app/wwwroot/uploads
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "PhotoGallery123!"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserverdata:/var/opt/mssql
+
+volumes:
+  uploads:
+  sqlserverdata:

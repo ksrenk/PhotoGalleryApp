@@ -12,6 +12,7 @@ namespace PhotoGalleryApp.Data
 
             var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
             var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
 
             await context.Database.MigrateAsync();
 
@@ -25,22 +26,58 @@ namespace PhotoGalleryApp.Data
                 await roleManager.CreateAsync(new IdentityRole("Registered"));
             }
 
-            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+            if (!await context.Packages.AnyAsync())
+            {
+                context.Packages.AddRange(
+                    new Package
+                    {
+                        Name = "FREE",
+                        Price = 0,
+                        DailyUploadLimit = 5,
+                        MaxPhotoSizeBytes = 2L * 1024 * 1024,
+                        MaxStorageBytes = 100L * 1024 * 1024
+                    },
+                    new Package
+                    {
+                        Name = "PRO",
+                        Price = 9.99m,
+                        DailyUploadLimit = 50,
+                        MaxPhotoSizeBytes = 10L * 1024 * 1024,
+                        MaxStorageBytes = 2L * 1024 * 1024 * 1024
+                    },
+                    new Package
+                    {
+                        Name = "GOLD",
+                        Price = 19.99m,
+                        DailyUploadLimit = 200,
+                        MaxPhotoSizeBytes = 25L * 1024 * 1024,
+                        MaxStorageBytes = 10L * 1024 * 1024 * 1024
+                    }
+                );
+
+                await context.SaveChangesAsync();
+            }
+
+            var goldPackage = await context.Packages
+                .FirstOrDefaultAsync(p => p.Name == "GOLD");
+
+            if (goldPackage == null)
+            {
+                throw new InvalidOperationException("GOLD package was not seeded correctly.");
+            }
 
             var adminEmail = "admin@photogallery.com";
             var adminUser = await userManager.FindByEmailAsync(adminEmail);
 
             if (adminUser == null)
             {
-                var freePackage = await context.Packages.FirstAsync(p => p.Name == "GOLD");
-
                 adminUser = new ApplicationUser
                 {
                     UserName = adminEmail,
                     Email = adminEmail,
                     EmailConfirmed = true,
                     DisplayName = "Administrator",
-                    CurrentPackageId = freePackage.Id,
+                    CurrentPackageId = goldPackage.Id,
                     UsedStorageBytes = 0
                 };
 
@@ -50,45 +87,22 @@ namespace PhotoGalleryApp.Data
                 {
                     await userManager.AddToRoleAsync(adminUser, "Admin");
                 }
+                else
+                {
+                    var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+                    throw new InvalidOperationException($"Failed to create admin user: {errors}");
+                }
             }
             else
             {
+                adminUser.CurrentPackageId = goldPackage.Id;
+
+                await userManager.UpdateAsync(adminUser);
+
                 if (!await userManager.IsInRoleAsync(adminUser, "Admin"))
                 {
                     await userManager.AddToRoleAsync(adminUser, "Admin");
                 }
-            }
-
-            if (!context.Packages.Any())
-            {
-                context.Packages.AddRange(
-                    new Package
-                    {
-                        Name = "FREE",
-                        Price = 0,
-                        DailyUploadLimit = 5,
-                        MaxPhotoSizeBytes = 2 * 1024 * 1024,
-                        MaxStorageBytes = 100 * 1024 * 1024
-                    },
-                    new Package
-                    {
-                        Name = "PRO",
-                        Price = 9.99m,
-                        DailyUploadLimit = 50,
-                        MaxPhotoSizeBytes = 10 * 1024 * 1024,
-                        MaxStorageBytes = 2L * 1024 * 1024 * 1024
-                    },
-                    new Package
-                    {
-                        Name = "GOLD",
-                        Price = 19.99m,
-                        DailyUploadLimit = 200,
-                        MaxPhotoSizeBytes = 25 * 1024 * 1024,
-                        MaxStorageBytes = 10L * 1024 * 1024 * 1024
-                    }
-                );
-
-                await context.SaveChangesAsync();
             }
         }
     }
